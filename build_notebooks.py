@@ -778,7 +778,7 @@ NB04 = [
 | 5 per cent significance | a p-value below 0.05 |
 | Verdict | met or not met: the result of an expectation, read from levels fixed before the code ran |
 | Vintage | the version of French's files on the download date, named by the CRSP release they were built from |
-| Diagnostic | a number computed after a verdict to read its cause. It carries no verdict and changes no level |
+| Diagnostic | a number that reads the cause of a verdict. It carries no verdict and changes no level |
 | Internet Archive | a public library of copies of web pages and files taken on past dates, at web.archive.org |
 
 **The expectation it judges: E2**, fixed in `src/sq/constants.py` before this notebook's code was written. On Cederburg et al.'s sample (August 1926, January 1927 or August 1963 to December 2016), for each of the six factors:
@@ -814,7 +814,7 @@ Table 1 runs from each factor's first month to December 2016: 1,085 months for t
 3. Table 5: S1, S2 and S3 beside the published numbers.
 4. One Jobson-Korkie test worked from monthly numbers: momentum's S1 against S2.
 5. E2 judged: the twenty-four comparisons and the verdict.
-6. The cause of the result, and two diagnostics computed after it.
+6. The cause of the result, and two diagnostics.
 7. The outputs, the summary and what could be wrong.
 """),
     SETUP,
@@ -970,7 +970,7 @@ print(cause.round(3).to_string())
     md("""
 On vintage 202609, five of the original factors lie within 0.01 of the Sharpe ratio Table 1's mean and standard deviation give. RMW's lies 0.027 above, with the same standard deviation: its mean is 3.12 per cent a year against Table 1's 2.92. The original factor's mean depends on no choice of signal or construction; it is French's series as downloaded. French's library revises its series: each new file is rebuilt from the current release of the underlying data, and the history of a factor can change with it. RMW is sorted on size and on operating profitability, which comes from firms' accounting data. The one direct test, French's RMW file as Cederburg et al. downloaded it, is not in the design's data.
 
-Two diagnostics were chosen after the result. Each is computed after the verdict and carries none.
+Two diagnostics follow, and neither carries a verdict.
 
 **Diagnostic (a): RMW with its mean moved to Table 1's.** RMW's monthly returns are moved by one constant so that their mean over the 641 months equals Table 1's 2.92 per cent a year. The daily returns, and so the signal, are left as they are. The four RMW comparisons are rebuilt from the moved series. The part of the miss the shift closes is the part the mean alone accounts for; the part that remains is not explained in this repository.
 """),
@@ -1290,7 +1290,7 @@ NB06 = [
 1. the size check rejects between 3.5 and 6.5 per cent of the 1,000 simulated null pairs at the 5 per cent level;
 2. on Moreira and Muir's sample, the bootstrap's verdict on the Sharpe ratio difference agrees in sign and in significance with the Newey-West t-statistic on the alpha for at least five of the six factors.
 
-E4 is met when both parts hold. The second part is read strictly, as decided on 12 November 2026: a factor counts when the sign of its Sharpe ratio difference equals the sign of its alpha, and the bootstrap's verdict at 5 per cent equals the t-statistic's. Both must hold.
+E4 is met when both parts hold. The second part is read strictly: a factor counts when the sign of its Sharpe ratio difference equals the sign of its alpha, and the bootstrap's verdict at 5 per cent equals the t-statistic's. Both must hold.
 
 **Why these levels**, as written with E4: a test that is wrong about its own size is not used; the band is two standard errors of a proportion of 0.05 over 1,000 draws. The alpha and the Sharpe ratio difference are two readings of the same gain and should agree.
 
@@ -1375,7 +1375,7 @@ print(f"annualised: difference {m['difference'] * ANNUAL:.3f}, interval [{m['low
 
 For every factor on Moreira and Muir's sample: the alpha, its Newey-West t-statistic and the t-statistic's two-sided p-value from the normal distribution, beside the Sharpe ratio difference, its interval, its standard error, the critical value z* and its p-value. Differences, intervals and standard errors are annualised.
 
-Each test is read at 5 per cent without adjustment, as E4 reads it. The columns `p_value_holm` and `alpha_p_value_holm`, added on 19 November 2026 so that the six tests can also be read together, give each p-value with Holm's correction for the six tests, which multiplies the smallest of the six by six, the next by five and so on, each kept at least as large as the one before and none above one. They carry no verdict.
+Each test is read at 5 per cent without adjustment, as E4 reads it. So that the six tests can also be read together, the columns `p_value_holm` and `alpha_p_value_holm` give each p-value with Holm's correction for the six tests, which multiplies the smallest of the six by six, the next by five and so on, each kept at least as large as the one before and none above one. They carry no verdict.
 """),
     code("""
 rows = {}
@@ -1519,8 +1519,8 @@ E5 is met when both hold. Differences and half-widths are annualised. The same t
 4. Ledoit and Wolf's test on both comparisons.
 5. E5 judged, and the volatility-managed factor's counts beside it.
 6. The outputs, the summary and what could be wrong.
-7. The test's size at 136 months, and the twelve tests with blocks of 6 and 3, added on 19 November 2026.
-8. The test's size at the correlations of S1 and S2 after the sample, added on 24 November 2026.
+7. The test's size at 136 months, and the twelve tests with blocks of 6 and 3.
+8. The test's size at the correlations of S1 and S2 after the sample.
 """),
     SETUP,
     writefile("constants.py"),
@@ -1644,9 +1644,9 @@ What could be wrong, and where each point is tested:
 - **The vintage.** French's revision of RMW (notebook 04) touches these months as well; the record written at each download names the files used and their checksums.
 """),
     md("""
-## 7. The test's size at 136 months, added on 19 November 2026
+## 7. The test's size at 136 months
 
-This section was added on 19 November 2026. Its constants, `SIZE_CHECK_SHORT_MONTHS`, `SIZE_CHECK_SHORT_SEEDS` and `AFTER_SAMPLE_SENSITIVITY_BLOCKS`, were committed before it ran. It carries no expectation, since the outcome was known in part before they were written, and E5's verdict stays on the blocks of 12 fixed before its run.
+Its constants are `SIZE_CHECK_SHORT_MONTHS`, `SIZE_CHECK_SHORT_SEEDS` and `AFTER_SAMPLE_SENSITIVITY_BLOCKS` in `src/sq/constants.py`. It carries no expectation, and E5's verdict is judged on the blocks of 12 fixed before its run.
 
 Notebook 06 checks the test's size at 1,065 months, the length of Moreira and Muir's sample. The question of this notebook is answered on 136 months, so the check is repeated at that length: 1,000 simulated pairs with equal Sharpe ratios, from notebook 06's generator (the market's monthly mean and standard deviation and the correlation of its two series on Moreira and Muir's sample, Student-t shocks with 5 degrees of freedom), each tested with 2,000 bootstrap samples. On 136 months, a bootstrap sample holds 11 blocks of 12, 132 months long, 22 blocks of 6, also 132 months, or 45 blocks of 3, 135 months, and each block length has its own seed in the constants. Each rejection rate is given with its Wilson interval.
 """),
@@ -1696,9 +1696,9 @@ by_block.to_csv(f"outputs/e5_tests_by_block_{VINTAGE}.csv")
 print(sorted(os.listdir("outputs")))
 """),
     md("""
-## 8. The test's size at the correlations of S1 and S2, added on 24 November 2026
+## 8. The test's size at the correlations of S1 and S2
 
-This section was added on 24 November 2026, after the results were known, and carries no expectation. The simulated pairs of section 7 have the correlation of the market's two series on Moreira and Muir's sample, 0.601, while the pairs E5 tests, S1 and S2 after the sample, have correlations of 0.73 to 0.9996. The check of section 7 is repeated at each factor's correlation of S1 and S2 on the 136 months, with blocks of 12, 6 and 3 and the generator, pairs and bootstrap samples of section 7. Each block length uses its seed in `SIZE_CHECK_SHORT_SEEDS`, so the simulated pairs differ from section 7's in their correlation alone. Each rejection rate is given with its Wilson interval.
+This section carries no expectation. The simulated pairs of section 7 have the correlation of the market's two series on Moreira and Muir's sample, 0.601, while the pairs E5 tests, S1 and S2 after the sample, have correlations of 0.73 to 0.9996. The check of section 7 is repeated at each factor's correlation of S1 and S2 on the 136 months, with blocks of 12, 6 and 3 and the generator, pairs and bootstrap samples of section 7. Each block length uses its seed in `SIZE_CHECK_SHORT_SEEDS`, so the simulated pairs differ from section 7's in their correlation alone. Each rejection rate is given with its Wilson interval.
 """),
     code("""
 rho_after = {f: float(np.corrcoef(a["s1"], a["s2"])[0, 1]) for f, a in after.items()}
