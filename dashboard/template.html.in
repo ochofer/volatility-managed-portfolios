@@ -8,8 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
-<meta property="og:url" content="https://www.carlohofer.com/volatility-managed-portfolios/dashboard/B-Q_dashboard.html">
-<meta property="og:image" content="https://www.carlohofer.com/volatility-managed-portfolios/og-bq.png">
+<meta property="og:url" content="https://www.carlohofer.com/volatility-managed-portfolios/dashboard/">
+<meta property="og:image" content="https://www.carlohofer.com/volatility-managed-portfolios/og-volatility-managed-portfolios.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
@@ -226,7 +226,7 @@ sup a { text-decoration: none; }
 <h1>{{title}}</h1>
 <p class="ch-lead">{{lead}}</p>
 <div class="ch-meta"><span>Simulated on Kenneth R. French's data to August 2026, vintage {{vintage}}</span><span>Last build: {{build_date}}</span></div>
-<div class="ch-docs"><a href="../note/B-Q_note_2026-11.pdf">Note (PDF)</a><a href="https://github.com/ochofer/volatility-managed-portfolios">Code on GitHub</a></div>
+<div class="ch-docs"><a href="../note/volatility-managed-portfolios_note_2026-11.pdf">Note (PDF)</a><a href="https://github.com/ochofer/volatility-managed-portfolios">Code on GitHub</a></div>
 </div></section>
 <nav class="tabs" aria-label="Views"><div class="wrap">
 <button type="button" data-view="summary" aria-selected="true">Summary</button><button type="button" data-view="replication" aria-selected="false">Replication</button><button type="button" data-view="in-sample" aria-selected="false"><span class="lg">In the sample</span><span class="sh">To 2015</span></button><button type="button" data-view="after" aria-selected="false"><span class="lg">After the sample</span><span class="sh">Since 2015</span></button><button type="button" data-view="method" aria-selected="false"><span class="lg">Method and terms</span><span class="sh">Method</span></button>

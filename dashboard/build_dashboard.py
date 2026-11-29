@@ -1,4 +1,4 @@
-"""Builds dashboard/B-Q_dashboard.html from dashboard/template.html.in and the tables committed in results/<vintage>/.
+"""Builds dashboard/index.html from dashboard/template.html.in and the tables committed in results/<vintage>/.
 
 Usage, from the repository root:
     python3 dashboard/build_dashboard.py
@@ -27,7 +27,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(SCRIPT_DIR)
 VINTAGE = "202609"
 RESULTS = os.path.join(REPO, "results", VINTAGE)
-OUT = os.path.join(SCRIPT_DIR, "B-Q_dashboard.html")
+OUT = os.path.join(SCRIPT_DIR, "index.html")
 GITHUB = "https://github.com/ochofer/volatility-managed-portfolios"
 FAC =["Mkt-RF", "SMB", "HML", "Mom", "RMW", "CMA"]
 LABEL = {"Mkt-RF": "Market", "SMB": "SMB", "HML": "HML", "Mom": "Momentum", "RMW": "RMW", "CMA": "CMA"}  # each factor's name in the tables and charts, as in the text
