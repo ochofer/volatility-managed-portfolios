@@ -2,7 +2,7 @@
 
 Moreira and Muir (2017) scale a factor's position each month by the inverse of its realised variance in the month before. They find that this volatility-managed factor has a positive alpha against the original factor for five of the six factors studied here, statistically significant at the 5 per cent level for the market, momentum and RMW, the profitability factor. Cederburg, O'Doherty, Wang and Yan (2020) estimate in real time how an investor would combine the volatility-managed and the original factor, and find, for the six factors studied here, little gain outside momentum. The study replicates both papers and the scaled momentum of Barroso and Santa-Clara (2015) on Ken French's six factors, measures the Sharpe ratio differences with Ledoit and Wolf's (2008) test, and follows the volatility-managed factor and the real-time combination over the 136 months after Moreira and Muir's sample, May 2015 to August 2026.
 
-The results are on the [dashboard](https://www.carlohofer.com/volatility-managed-portfolios/dashboard/B-Q_dashboard.html) and in the [note](https://www.carlohofer.com/volatility-managed-portfolios/note/B-Q_note_2026-11.pdf). The project page is [carlohofer.com/projects/volatility-managed-portfolios](https://www.carlohofer.com/projects/volatility-managed-portfolios/).
+The results are on the [dashboard](https://www.carlohofer.com/volatility-managed-portfolios/dashboard/) and in the [note](https://www.carlohofer.com/volatility-managed-portfolios/note/volatility-managed-portfolios_note_2026-11.pdf). The project page is [carlohofer.com/projects/volatility-managed-portfolios](https://www.carlohofer.com/projects/volatility-managed-portfolios/).
 
 ## Findings
 
@@ -17,7 +17,7 @@ Of the six expectations, four are met and two are not: E2, the real-time critiqu
 
 ## The note and the dashboard
 
-`note/B-Q_note_2026-11.pdf`, with its HTML source beside it, gives the study in full: the three replications beside the published figures, RMW's revision, the two tests and the identity that links them, the months after the sample, the costs and positions, and the limits of the design. `dashboard/B-Q_dashboard.html` shows the results in five views, *Summary*, *Replication*, *In the sample*, *After the sample* and *Method and terms*. The last lists the committed table each exhibit is drawn from. The dashboard is built by `python3 dashboard/build_dashboard.py` from the committed tables alone, run from the repository root.
+`note/volatility-managed-portfolios_note_2026-11.pdf`, with its HTML source beside it, gives the study in full: the three replications beside the published figures, RMW's revision, the two tests and the identity that links them, the months after the sample, the costs and positions, and the limits of the design. `dashboard/index.html` shows the results in five views, *Summary*, *Replication*, *In the sample*, *After the sample* and *Method and terms*. The last lists the committed table each exhibit is drawn from. The dashboard is built by `python3 dashboard/build_dashboard.py` from the committed tables alone, run from the repository root.
 
 ## How to run
 
