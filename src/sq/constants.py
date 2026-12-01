@@ -276,8 +276,9 @@ SPECIFICATION_COUNT = 38
 # ---------------------------------------------------------------------------
 
 # Each is a strict pass or fail, reported in the same voice whether met or
-# not; no level moves after a run. The levels the code reads are the named
-# constants; the text and the reason are what each notebook quotes.
+# not. No level, i.e., the threshold an expectation is judged against, is
+# changed after the code that tests it has run. The levels the code reads are
+# the named constants; the text and the reason are what each notebook quotes.
 
 E1_MIN_FACTORS = 5
 E1_ALPHA_WITHIN_SE = 1.0
