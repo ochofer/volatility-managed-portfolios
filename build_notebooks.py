@@ -604,7 +604,7 @@ NB03 = [
     - the appraisal ratio, computed from Table I's alpha and RMSE with footnote 11's annualisation (p. 1620), lies within 0.05 of the paper's figure.
 2. For the market, the volatility-managed Sharpe ratio also lies within 0.05 of 0.52 (Table V, Panel A), and the market counts as matching only if it does.
 
-**Why these levels.** They are the replication criterion, fixed on 6 September 2026: the sign and significance of the alpha, one standard error, and a margin of 0.05 on a ratio. French has revised his data since Moreira and Muir downloaded it, so exact equality is not expected; five of six lets one factor miss on a revised series, and a miss is reported, never chased. The paper prints a Sharpe ratio for the market only, so the third comparison for every factor is the appraisal ratio, which Table I gives through alpha and RMSE. The 5 per cent line is 1.96, from the normal distribution, as the paper's own stars use it.
+**Why these levels.** They are the replication criterion: the sign and significance of the alpha, one standard error, and a margin of 0.05 on a ratio. French has revised his data since Moreira and Muir downloaded it, so exact equality is not expected; five of six lets one factor miss on a revised series, and a miss is reported, never chased. The paper prints a Sharpe ratio for the market only, so the third comparison for every factor is the appraisal ratio, which Table I gives through alpha and RMSE. The 5 per cent line is 1.96, from the normal distribution, as the paper's own stars use it.
 
 **What I expect to see, and where it comes from.** E1 met. The published Table I, Panel A, for the six factors (alpha and its standard error in per cent a year, from monthly returns times 12):
 
@@ -790,7 +790,7 @@ NB04 = [
 
 E2 is met when all four clauses hold. All twenty-four comparisons, four for each factor, are reported, whatever the count.
 
-**Why these levels.** The critique's baseline is a real-time combination of the volatility-managed and the original factor (section 4.3, pp. 106-107): the constant c alone does not move a Sharpe ratio (Moreira and Muir, footnote 6, p. 1616; Cederburg et al., p. 98), and the weights of the combination are what an investor cannot know in advance. A margin of 0.05 on a Sharpe ratio is the replication criterion of E1, fixed on 6 September 2026, which the history shows from 10 November 2026. Clause (iii) asks for the published sign and the published significance, the paper's own reading of its table.
+**Why these levels.** The critique's baseline is a real-time combination of the volatility-managed and the original factor (section 4.3, pp. 106-107): the constant c alone does not move a Sharpe ratio (Moreira and Muir, footnote 6, p. 1616; Cederburg et al., p. 98), and the weights of the combination are what an investor cannot know in advance. A margin of 0.05 on a Sharpe ratio is the replication criterion of E1. Clause (iii) asks for the published sign and the published significance, the paper's own reading of its table.
 
 **What I expect to see, and where it comes from.** E2 met. The published Sharpe ratios, annualised, with the Jobson-Korkie p-values of the differences in brackets:
 
@@ -1285,7 +1285,7 @@ NB06 = [
 
 **The test.** The standard error of the sample's difference uses the prewhitened Parzen kernel. Ledoit and Wolf propose the prewhitened QS kernel and report that the prewhitened Parzen kernel gives very similar performance and virtually identical results (section 3.2.2 with its footnote 8, p. 854, and Remark 4.1, p. 857). The paper chooses the block size by its Algorithm 3.1; this study fixes it at 12 months in its constants. The bootstrap draws 2,000 samples from a fixed seed, and the test rejects when the 95 per cent interval excludes 0, as the paper's Remark 3.2 states; the p-value is reported beside it.
 
-**The expectation it judges: E4**, written on 8 November 2026 and fixed in `src/sq/constants.py` in the first commit of 10 November 2026, before this notebook's code was written:
+**The expectation it judges: E4**, fixed in `src/sq/constants.py` before this notebook's code was written:
 
 1. the size check rejects between 3.5 and 6.5 per cent of the 1,000 simulated null pairs at the 5 per cent level;
 2. on Moreira and Muir's sample, the bootstrap's verdict on the Sharpe ratio difference agrees in sign and in significance with the Newey-West t-statistic on the alpha for at least five of the six factors.
@@ -1296,7 +1296,7 @@ E4 is met when both parts hold. The second part is read strictly: a factor count
 
 **The size check.** 1,000 pairs of 1,065 months, the length of the market's series on Moreira and Muir's sample. Notebook 07 repeats it at 136 months. Both series of a pair have the market's monthly mean and standard deviation on that sample, so their Sharpe ratios are equal, and the correlation of the volatility-managed and the original market there. Each month's shocks are a common Student-t shock and one own Student-t shock per series, with 5 degrees of freedom, scaled to variance 1.
 
-**What I expect to see, and where it comes from.** The first part met: a rejection rate between 3.5 and 6.5 per cent. The second part is recorded not met whatever the bootstrap gives. Notebook 03's committed Table I already fixes the signs: HML's alpha is positive (1.73 per cent a year) while its volatility-managed Sharpe ratio lies below the original's (0.354 against 0.395), and CMA's alpha is positive (0.36) with 0.414 against 0.538. At most four of the six factors can count. The signs were public in the commit of 12 November 2026 at 12:27, before the commit that ran the bootstrap on any factor. Section 6 shows why the reason written with E4 does not hold.
+**What I expect to see, and where it comes from.** The first part met: a rejection rate between 3.5 and 6.5 per cent. The second part is recorded not met whatever the bootstrap gives. Notebook 03's committed Table I already fixes the signs: HML's alpha is positive (1.73 per cent a year) while its volatility-managed Sharpe ratio lies below the original's (0.354 against 0.395), and CMA's alpha is positive (0.36) with 0.414 against 0.538. At most four of the six factors can count. The signs were public before the commit that ran the bootstrap on any factor. Section 6 shows why the reason written with E4 does not hold.
 """),
     md("""
 ## How this notebook is organised
@@ -1499,14 +1499,14 @@ NB07 = [
 | Verdict | met or not met: the result of an expectation, read from levels fixed before the code ran |
 | Vintage | the version of French's files on the download date, named by the CRSP release they were built from |
 
-**The expectation it judges: E5**, fixed in `src/sq/constants.py` on 10 November 2026, before this notebook's code was written. On the months after Moreira and Muir's sample, May 2015 to August 2026 (136 months), with the paper's c fixed on the data to April 2015 and the real-time combination carried forward from its expanding window: for each factor, the Sharpe ratio of the real-time combination against the real-time original S2, as in Cederburg et al.'s Table 5, and of the volatility-managed factor against the original factor itself, each difference with its Ledoit-Wolf interval.
+**The expectation it judges: E5**, fixed in `src/sq/constants.py` before this notebook's code was written. On the months after Moreira and Muir's sample, May 2015 to August 2026 (136 months), with the paper's c fixed on the data to April 2015 and the real-time combination carried forward from its expanding window: for each factor, the Sharpe ratio of the real-time combination against the real-time original S2, as in Cederburg et al.'s Table 5, and of the volatility-managed factor against the original factor itself, each difference with its Ledoit-Wolf interval.
 
 1. On at most two of the six factors the real-time combination's Sharpe ratio exceeds S2's by more than the interval allows: the interval's lower end lies above 0.
 2. The median across the six of the Sharpe ratio difference lies within plus or minus the median of the six intervals' half-widths.
 
 E5 is met when both hold. Differences and half-widths are annualised. The same two counts are reported for the volatility-managed factor, with no verdict.
 
-**Why these levels.** The reason fixed with E5 on 10 November, in `src/sq/constants.py`: the study's own question, with the prior the critique gives. Gains an investor could not have set in real time should show little in months neither paper could have known; more than two factors clearing the interval fails the expectation, and the result is reported whichever way it falls. The reason's words "months neither paper could have known" are too wide: Cederburg et al.'s sample holds the first 20 of the 136 months, and 116 lie after both samples.
+**Why these levels.** The reason fixed with E5 in `src/sq/constants.py`: the study's own question, with the prior the critique gives. Gains an investor could not have set in real time should show little in months neither paper could have known; more than two factors clearing the interval fails the expectation, and the result is reported whichever way it falls. The reason's words "months neither paper could have known" are too wide: Cederburg et al.'s sample holds the first 20 of the 136 months, and 116 lie after both samples.
 
 **What I expect to see, and where it comes from.** E5 met. On their own sample Cederburg et al. found the real-time combination's Sharpe ratio below S2's for four of the six factors, with momentum's difference the only significant one (notebook 04). With 136 months, the intervals are wide: for the volatility-managed factor against the original, notebook 06's intervals on 621 to 1,065 months had half-widths of 0.21 to 0.44, and a sample a fifth to an eighth as long widens them by a factor of about 2 to 3.
 """),

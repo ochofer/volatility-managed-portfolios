@@ -39,11 +39,10 @@ def test_specification_count_is_the_list():
     assert len(set(C.SPECIFICATIONS)) == len(C.SPECIFICATIONS)
 
 
-def test_expectations_are_complete_and_dated():
+def test_expectations_are_complete():
     assert sorted(C.EXPECTATIONS) == ["E1", "E2", "E3", "E4", "E5", "E6"]
     for k, e in C.EXPECTATIONS.items():
-        assert set(e) == {"date", "text", "reason"}, k
-        assert e["date"] in ("2026-11-08", "2026-11-10"), k
+        assert set(e) == {"text", "reason"}, k
     # The levels quoted in the texts are the levels the code reads.
     assert "0.52" in C.EXPECTATIONS["E1"]["text"] and C.E1_MARKET_SHARPE_BAND == 0.05
     assert "136 months" in C.EXPECTATIONS["E5"]["text"]

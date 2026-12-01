@@ -3,9 +3,9 @@ Pre-committed numbers for the study.
 
 Every sample boundary, construction parameter, expectation and test setting is
 defined here, one per name, with its source beside it. A notebook may read
-these names; it may not introduce numbers of its own. The design was fixed on
-8 November 2026 and restated against the three papers' printed tables on
-10 November 2026, before any code that judges an expectation was written.
+these names; it may not introduce numbers of its own. The design was fixed
+against the three papers' printed tables before any code that judges an
+expectation was written.
 
 The three papers, with the journal's page numbers used throughout:
 
@@ -66,7 +66,7 @@ WML_SHORT = "Lo PRIOR"
 WML_BLOCK = 0
 WML_BLOCK_TITLE_MUST_CONTAIN = "Value Weight"
 
-# The end of the sample, fixed on 8 November 2026: August 2026 on any vintage.
+# The end of the sample: August 2026 on any vintage.
 # The loader cuts every file at this month, so that each notebook sees the same
 # months on any later vintage; the vintage line and the SHA-256 in the
 # provenance record say which revision of French's history a run used. A run on
@@ -75,7 +75,6 @@ WML_BLOCK_TITLE_MUST_CONTAIN = "Value Weight"
 # verdict line and every printed decimal and not every digit, because French
 # revises history, and it replaces no committed table without a dated decision.
 SAMPLE_END = "2026-08"
-SAMPLE_END_RULE_DATE = "2026-11-08"
 CONFIRMATION_RUN = "a run on a later vintage, cut at August 2026, labelled by its vintage in the provenance record"
 
 # French's daily files carry Saturday trading days until 24 May 1952. The number of
@@ -152,7 +151,7 @@ RV_BSC_TRADING_DAYS = 126
 RV_BSC_DAYS_PER_MONTH = 21
 
 # Which definition each comparison uses: a comparison with a paper's printed
-# numbers uses that paper's definition. Fixed 10 November 2026.
+# numbers uses that paper's definition.
 RV_BY_COMPARISON = {
     "volatility-managed factor on MM's sample: E1, E4, E6 (Table IV, Table V)": "MM",
     "volatility-managed factor on COWY's sample: E2 (i), E6 (Table 1, Panel D)": "COWY",
@@ -190,7 +189,7 @@ BSC_TARGET_VOL_ANNUAL = 0.12
 BSC_TARGET_VOL_MONTHLY = BSC_TARGET_VOL_ANNUAL / 12 ** 0.5
 
 # ---------------------------------------------------------------------------
-# 4. Measures and tests (the decisions with defaults of 8 November 2026)
+# 4. Measures and tests
 # ---------------------------------------------------------------------------
 
 MONTHS_PER_YEAR = 12
@@ -216,7 +215,7 @@ SIGNIFICANCE_LEVEL = 0.05
 BOOTSTRAP_BLOCK_MONTHS = 12
 BOOTSTRAP_DRAWS = 2000
 BOOTSTRAP_LEVEL = 0.95
-BOOTSTRAP_SEED = 20261108      # the date of the design, as a number
+BOOTSTRAP_SEED = 20261108
 
 # The size check, run before the test touches a factor: 1,000 simulated pairs
 # with equal Sharpe ratios and the sample's length, Student-t shocks with five
@@ -271,7 +270,6 @@ SPECIFICATIONS = (
        ("E3, extended", "WML", "BSC 1927-05 to 2026-08", "scaled WML", "WML"))
 )
 SPECIFICATION_COUNT = 38
-SPECIFICATION_COUNT_DATE = "2026-11-10"
 
 # ---------------------------------------------------------------------------
 # 6. The expectations, written before the code
@@ -307,7 +305,6 @@ E6_P99_BAND = 1.0
 
 EXPECTATIONS = {
     "E1": {
-        "date": "2026-11-10",
         "text": (
             "On MM's sample (each factor's first month to April 2015), for at least five of the six factors: "
             "the alpha's sign and its 5 per cent significance category, with heteroskedasticity-robust (White) "
@@ -320,14 +317,13 @@ EXPECTATIONS = {
             "computed N beside the published N."
         ),
         "reason": (
-            "The replication criterion fixed on 6 September 2026: sign and significance, one standard error, and a "
+            "The replication criterion: sign and significance, one standard error, and a "
             "band of 0.05. Its Sharpe ratio leg is the appraisal ratio for every factor because the paper prints no "
             "Sharpe ratio for any factor but the market. French revises history, so exact equality is not expected; "
             "five of six allows one factor to miss on a revised series, and the miss is reported, not chased."
         ),
     },
     "E2": {
-        "date": "2026-11-10",
         "text": (
             "On COWY's sample (August 1926, January 1927 or August 1963 to December 2016), for each of the six "
             "factors: (i) the original and the volatility-managed Sharpe ratios lie within 0.05 of their Table 1 "
@@ -344,7 +340,6 @@ EXPECTATIONS = {
         ),
     },
     "E3": {
-        "date": "2026-11-10",
         "text": (
             "On May 1927 to December 2011, the Sharpe ratios of unscaled and scaled WML lie within 0.05 of 0.53 and "
             "0.97 (BSC Table 3, p. 116), and the maximum drawdowns lie within five percentage points of 96.69 and "
@@ -357,7 +352,6 @@ EXPECTATIONS = {
         ),
     },
     "E4": {
-        "date": "2026-11-08",
         "text": (
             "The size check rejects between 3.5 and 6.5 per cent of the 1,000 simulated null pairs at the 5 per cent "
             "level; and on MM's sample the bootstrap's verdict on the Sharpe ratio difference agrees in sign and in "
@@ -370,7 +364,6 @@ EXPECTATIONS = {
         ),
     },
     "E5": {
-        "date": "2026-11-10",
         "text": (
             "On the months after MM's sample, May 2015 to August 2026 (136 months), with the paper's c fixed on the "
             "data to April 2015 and the real-time combination carried forward from its expanding window: for each "
@@ -390,7 +383,6 @@ EXPECTATIONS = {
         # the first 20 of the 136 months, and 116 lie after both samples.
     },
     "E6": {
-        "date": "2026-11-10",
         "text": (
             "At 10 basis points per unit of turnover, the market's volatility-managed alpha over MM's sample stays "
             "positive and more than two Newey and West standard errors from zero (the paper: 3.98 per cent a year at "

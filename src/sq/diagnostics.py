@@ -27,7 +27,7 @@ from . import constants as C
 from . import french_loader as fl
 
 # The Internet Archive's only capture of the file in 2017 and 2018 (its CDX
-# index, read on 10 November 2026). The "id_" form of the address returns the
+# index, accessed 10 November 2026). The "id_" form of the address returns the
 # file's bytes as captured.
 ARCHIVE_TIMESTAMP = "20170709190513"
 ARCHIVE_DATE = "9 July 2017"
