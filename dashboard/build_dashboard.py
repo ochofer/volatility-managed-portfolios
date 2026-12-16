@@ -359,11 +359,15 @@ sig_alpha = [NAMES[k] for k in st.index if st.loc[k, "t_nw"] > 1.96]
 assert len(sig_alpha) == n_t and list(st.index[(st["excludes_zero"]) & (st["difference"] > 0)]) == ["Mom"]
 e2_misses = int(e["e2"]["comparisons"]) - int(e["e2"]["comparisons holding"])
 assert e2_misses == 2
+# the count of the key figure "In the sample": factors whose Sharpe ratio difference is statistically significant at 5 per cent on Ledoit and Wolf's test, tested on its own
+sig_lw = [NAMES[k] for k in st.index if st.loc[k, "p_value"] < 0.05]
+n_lw = len(sig_lw)
+assert sig_lw == ["momentum"] and (st.loc[st["p_value"] < 0.05, "difference"] > 0).all()
 kpis = [
     ("Replication", f"{int(e['e1']['factors matching'])} of 6",
      f"factors for which the replication matches Moreira and Muir's Table I on their sample (E1). Barroso and Santa-Clara's scaled momentum matches in {int(e['e3']['comparisons holding'])} of {int(e['e3']['comparisons'])} comparisons (E3), and Cederburg et al.'s results in {int(e['e2']['comparisons holding'])} of {int(e['e2']['comparisons'])}, the two misses RMW's, most likely French's revision of it (E2)"),
-    ("In the sample", f"{n_t} of 6",
-     f"factors whose volatility-managed alpha is statistically significant at the 5 per cent level on its Newey-West t-statistic and stays so after Holm's correction for the six tests: {and_list(sig_alpha)}. Held fully in the original's place, as opposed to in a mix, the volatility-managed factor has a Sharpe ratio higher by a margin that is statistically significant at that level for momentum alone, tested on its own: {f(mom['difference'], 2, True)} ({f(mom['lower'])} to {f(mom['upper'])}), p {f(mom['p_value'], 3)}, and for no factor after the same correction, momentum's p {f(mom['p_value_holm'])}. To April 2015, simulated"),
+    ("In the sample", f"{n_lw} of 6",
+     f"factors for which the volatility-managed factor, held in the original's place, has a Sharpe ratio higher by a margin statistically significant at the 5 per cent level on Ledoit and Wolf's test, tested on its own: {and_list(sig_lw)}, {f(mom['difference'], 2, True)} ({f(mom['lower'])} to {f(mom['upper'])}), p {f(mom['p_value'], 3)}. After Holm's correction for the six tests, no factor: momentum's p {f(mom['p_value_holm'])}. The alpha, what the volatility-managed factor adds to a holding of the original, is statistically significant on its Newey-West t-statistic for {and_list(sig_alpha)}, and stays so after the same correction. To April 2015, simulated"),
     ("Market alpha net of costs", f(co.loc["Mkt-RF", "alpha net of 10 bp"]),
      f"% a year at 10 bp per unit of turnover (t {f(co.loc['Mkt-RF', 't net of 10 bp'])}), statistically significant at the 5 per cent level on a Newey-West t-statistic, and {f(co.loc['Mkt-RF', 'alpha net of 20 bp'])} at 20 bp (t {f(co.loc['Mkt-RF', 't net of 20 bp'])}), not statistically significant, with the data ruling out more than {f(mkt_hi20, 1)}, to April 2015, simulated"),
     ("After the sample", f"{int(e['e5']['count above'])} of 6",
@@ -378,7 +382,7 @@ KEYPOINTS = [
     f"The alpha and the Sharpe ratio answer different questions: the alpha measures what the volatility-managed factor adds to a holding of the original, and the Sharpe ratio difference measures the volatility-managed factor held in the original's place. "
     f"On Moreira and Muir's sample, momentum's volatility-managed Sharpe ratio is {f(mom['difference'], 2)} above the original's, annualised ({f(mom['lower'])} to {f(mom['upper'])}), which is statistically significant at the 5 per cent level on Ledoit and Wolf's test when the factor is tested on its own (p {f(mom['p_value'], 3)}) and not after Holm's correction for the six tests<sup><a href=\"#note-6\">6</a></sup> (p {f(mom['p_value_holm'])}). "
     f"The alphas of the market, momentum and RMW are statistically significant at the 5 per cent level on their Newey-West t-statistics and stay so after the same correction ({ref('mm')}). "
-    f"E4 is not met: the two tests agree in sign and significance for {int(e['e4']['count strict'])} of 6 factors where 5 were expected. Its other part, the size check, holds: the test rejects {f(100 * size['rate'], 1)} per cent of {int(size['pairs']):,} simulated pairs of {int(size['months']):,} months with equal Sharpe ratios, inside 3.5 to 6.5. "
+    f"E4 is not met: the alpha and the Sharpe ratio difference agree in sign and significance for {int(e['e4']['count strict'])} of 6 factors where 5 were expected. Its other part, the size check, holds: the test rejects {f(100 * size['rate'], 1)} per cent of {int(size['pairs']):,} simulated pairs of {int(size['months']):,} months with equal Sharpe ratios, inside 3.5 to 6.5. "
     f"At the 136 months after the sample, with the same blocks of 12, it rejects {f(rate_ci[12][0], 1)} per cent, too rarely, with a 95 per cent Wilson interval<sup><a href=\"#note-7\">7</a></sup> of {f(rate_ci[12][1], 1)} to {f(rate_ci[12][2], 1)}, the range of rates that {int(s136.loc[12, 'rejected'])} rejections out of {int(s136.loc[12, 'pairs']):,} are consistent with, so these months are weak evidence either way.",
     f"The market's position changes by {f(co.loc['Mkt-RF', 'average turnover'])} of the factor a month on average, and its alpha net of 10 basis points per unit of that change is {f(co.loc['Mkt-RF', 'alpha net of 10 bp'])} per cent a year, statistically significant at the 5 per cent level on its Newey-West t-statistic of {f(co.loc['Mkt-RF', 't net of 10 bp'])}. At 20 basis points it is {f(co.loc['Mkt-RF', 'alpha net of 20 bp'])}, with a t-statistic of {f(co.loc['Mkt-RF', 't net of 20 bp'])}, which is not statistically significant, and the data rule out an alpha above {f(mkt_hi20, 1)} per cent a year at that cost ({ref('costs')}). "
     f"The position's median is {f(pm['P50'])} and its 99th percentile {f(pm['P99'])}, against Moreira and Muir's {f(mkt_pub['P50'])} and {f(mkt_pub['P99'])} ({ref('position')}). E6 is met, {int(e['e6']['comparisons holding'])} of {int(e['e6']['comparisons'])}.",
@@ -614,7 +618,8 @@ build_date = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Amsterdam")).date()
 build_words = f"{build_date.day} {MONTHS[build_date.month - 1]} {build_date.year}"
 LEAD = ("A volatility-managed factor's position is scaled each month by the inverse of last month's realised variance. "
         "The study replicates Moreira and Muir (2017) and the real-time critique of Cederburg et al. (2020) on Kenneth R. French's six equity factors, "
-        "then follows the volatility-managed factor and the real-time combination over the 136 months after Moreira and Muir's sample, May 2015 to August 2026. "
+        "and extends them in two ways: on Moreira and Muir's sample it tests whether the volatility-managed factor has a higher Sharpe ratio held in place of the original, "
+        "and it follows the volatility-managed factor and the real-time combination over the 136 months after that sample, May 2015 to August 2026. "
         "Every figure is a simulation drawn from the tables committed with the code.")
 TITLE = "Volatility-managed portfolios: the results"
 DESC = "Moreira and Muir (2017) and Cederburg et al. (2020) replicated on Ken French's six factors, and the 136 months after the sample: key figures and the method."
