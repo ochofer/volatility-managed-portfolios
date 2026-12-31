@@ -737,7 +737,7 @@ What could be wrong, and where each point is tested:
 
 - **French's data have been revised since the paper.** A computed alpha can differ from the published one with the code right. The size of the revision is the difference between the two columns; the comparison of the same construction on Cederburg et al.'s later download (their Table 1, to December 2016) in notebook 04 gives a second reading on a second vintage.
 - **The signal's definition.** Moreira and Muir's equation 2 is written for a 22-day month and the module removes the month's own mean (notebook 02). The match of the RMSE and the appraisal ratio is the test: a different signal would change the managed series and both numbers with it.
-- **Significance rests on a t-statistic, which assumes the estimate is close to normally distributed.** Notebook 06 tests the same gain with Ledoit and Wolf's bootstrap, which does not assume it, and E4 asks whether the two verdicts agree for at least five of the six factors.
+- **Significance rests on a t-statistic, which assumes the estimate is close to normally distributed.** Notebook 06 tests the Sharpe ratio difference with Ledoit and Wolf's bootstrap, which does not assume it, and E4 asks whether the two verdicts agree for at least five of the six factors.
 - **The alpha is a property of the regression.** It says the volatility-managed factor earned more than its beta times the original factor over these months. Whether an investor could have captured it is the subject of notebook 04, and whether it survives trading costs that of notebook 08.
 """),
 ]
@@ -753,7 +753,7 @@ NB04 = [
 
 **What this notebook does.** It builds, on Cederburg et al.'s sample and with their definition of the signal, the volatility-managed version of each factor (their Table 1, p. 99) and the three strategies of their Table 5, Panel A (p. 106): the real-time combination S1, the real-time original S2 and the ex post optimal combination S3. It puts every computed Sharpe ratio beside the published one, tests the differences with the Jobson-Korkie test, and judges E2. It closes with the cause of the result and two diagnostics.
 
-**Why it comes at this point.** Notebook 03 replicated Moreira and Muir's Table I: the volatility-managed factor has a positive alpha against the original, so a mix of the two had a higher Sharpe ratio than the original alone, with weights chosen after seeing every month. Cederburg et al. ask whether an investor could have chosen those weights at the time. This study uses their real-time combination on the months after the papers' samples (E5), so their published answer is replicated first.
+**Why it comes at this point.** Notebook 03 replicated Moreira and Muir's Table I: the volatility-managed factor's alpha against the original is statistically significant at the 5 per cent level on White standard errors, as in their Table I, for the market, momentum and RMW, so for those three a mix of the two had a higher Sharpe ratio than the original alone, with weights chosen after seeing every month. Cederburg et al. ask whether an investor could have chosen those weights at the time. This study uses their real-time combination on the months after the papers' samples (E5), so their published answer is replicated first.
 
 **Terms used in this notebook.**
 
@@ -765,6 +765,8 @@ NB04 = [
 | Volatility-managed factor | the factor's return times c divided by last month's realised variance, built in notebook 02; c gives it the original factor's standard deviation over the sample |
 | Sharpe ratio | the average excess return divided by its standard deviation, annualised: times the square root of 12 |
 | Alpha | the intercept of the regression of the volatility-managed factor on the original factor: the average return the original factor does not account for (notebook 03) |
+| Standard error | how far an estimate would typically move if the same months were drawn again; a small one means a precise estimate |
+| White standard error | a standard error that allows the size of the residuals to change from month to month (White 1980). Moreira and Muir's Table I uses it |
 | Covariance matrix | the table of the variances of two or more return series and the covariances between each pair |
 | Mean-variance weights | the amounts of each return series held by an investor who trades the mean of the portfolio's return against its variance: (1/γ) times the inverse of the covariance matrix times the vector of means, with γ, the risk aversion, equal to 5 |
 | Training period | the first 120 months of a factor's sample. The real-time strategies hold no position in them |
@@ -1232,7 +1234,7 @@ What could be wrong, and where each point is tested:
 - **The series.** The paper's monthly WML is French's. Its daily returns before July 1963, behind the variance, came from Daniel and Moskowitz (2012), and French's daily file of the ten portfolios now starts on 3 November 1926 (Appendix A, p. 119). The two crashes of section 2, compounded from French's series, are set beside the paper's figures as a check of the series and of the compounding.
 - **The start.** French's daily file starts on 3 November 1926, so the first scaled month is May 1927 and both series miss the paper's March and April 1927: 2 of the paper's 1,018 months. Section 4 judges the 1,016 that remain.
 - **The variance.** Equation 5 averages 126 squared daily returns without removing their mean and multiplies the average by 21, a month of trading days; the module follows the equation as printed. Section 2 works one month of it by hand.
-- **The months after 2011.** Section 5 reports them and judges nothing. The study tests a gain after a paper's sample on Moreira and Muir's six factors only (E5, notebook 07), and states no test for scaled momentum after 2011.
+- **The months after 2011.** Section 5 reports them and judges nothing. The study tests Sharpe ratio differences after a paper's sample on Moreira and Muir's six factors only (E5, notebook 07), and runs no test for scaled momentum after 2011.
 """),
 ]
 
@@ -1296,7 +1298,7 @@ E4 is met when both parts hold. The second part is read strictly: a factor count
 
 **The size check.** 1,000 pairs of 1,065 months, the length of the market's series on Moreira and Muir's sample. Notebook 07 repeats it at 136 months. Both series of a pair have the market's monthly mean and standard deviation on that sample, so their Sharpe ratios are equal, and the correlation of the volatility-managed and the original market there. Each month's shocks are a common Student-t shock and one own Student-t shock per series, with 5 degrees of freedom, scaled to variance 1.
 
-**What I expect to see, and where it comes from.** The first part met: a rejection rate between 3.5 and 6.5 per cent. The second part is recorded not met whatever the bootstrap gives. Notebook 03's committed Table I already fixes the signs: HML's alpha is positive (1.73 per cent a year) while its volatility-managed Sharpe ratio lies below the original's (0.354 against 0.395), and CMA's alpha is positive (0.36) with 0.414 against 0.538. At most four of the six factors can count. The signs were public before the commit that ran the bootstrap on any factor. Section 6 shows why the reason written with E4 does not hold.
+**What I expect to see, and where it comes from.** The first part met: a rejection rate between 3.5 and 6.5 per cent. The second part is recorded not met whatever the bootstrap gives. Notebook 03's committed Table I already fixes the signs that E4 counts, whatever their significance: HML's alpha estimate, 1.73 per cent a year (t 1.36, not statistically significant), and its Sharpe ratio estimates, 0.354 for the volatility-managed factor and 0.395 for the original, point opposite ways, and so do CMA's, an alpha of 0.36 (t 0.66) and Sharpe ratios of 0.414 and 0.538. Section 4 tests both differences. At most four of the six factors can count. The signs were public before the commit that ran the bootstrap on any factor. Section 6 shows why the reason written with E4 does not hold.
 """),
     md("""
 ## How this notebook is organised
@@ -1508,7 +1510,7 @@ E5 is met when both hold. Differences and half-widths are annualised. The same t
 
 **Why these levels.** The reason fixed with E5 in `src/sq/constants.py`: the study's own question, with the prior the critique gives. Gains an investor could not have set in real time should show little in months neither paper could have known; more than two factors clearing the interval fails the expectation, and the result is reported whichever way it falls. The reason's words "months neither paper could have known" are too wide: Cederburg et al.'s sample holds the first 20 of the 136 months, and 116 lie after both samples.
 
-**What I expect to see, and where it comes from.** E5 met. On their own sample Cederburg et al. found the real-time combination's Sharpe ratio below S2's for four of the six factors, with momentum's difference the only significant one (notebook 04). With 136 months, the intervals are wide: for the volatility-managed factor against the original, notebook 06's intervals on 621 to 1,065 months had half-widths of 0.21 to 0.44, and a sample a fifth to an eighth as long widens them by a factor of about 2 to 3.
+**What I expect to see, and where it comes from.** E5 met. On their own sample Cederburg et al. found the difference between the real-time combination's Sharpe ratio and S2's statistically significant at the 5 per cent level for momentum alone, and no difference detected for the other five factors (notebook 04). With 136 months, the intervals are wide: for the volatility-managed factor against the original, notebook 06's intervals on 621 to 1,065 months had half-widths of 0.21 to 0.44, and a sample a fifth to an eighth as long widens them by a factor of about 2 to 3.
 """),
     md("""
 ## How this notebook is organised

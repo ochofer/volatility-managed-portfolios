@@ -31,6 +31,14 @@ OUT = os.path.join(SCRIPT_DIR, "index.html")
 GITHUB = "https://github.com/ochofer/volatility-managed-portfolios"
 FAC =["Mkt-RF", "SMB", "HML", "Mom", "RMW", "CMA"]
 LABEL = {"Mkt-RF": "Market", "SMB": "SMB", "HML": "HML", "Mom": "Momentum", "RMW": "RMW", "CMA": "CMA"}  # each factor's name in the tables and charts, as in the text
+NAMES = {"Mkt-RF": "the market", "SMB": "SMB", "HML": "HML", "Mom": "momentum", "RMW": "RMW", "CMA": "CMA"}  # each factor's name in running text
+
+
+def and_list(items):
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
 MINUS = "−"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
@@ -313,12 +321,17 @@ T_C1 = table_block("cowy1", "Cederburg et al.'s Table 1 on their sample, publish
                      f(c1.loc[k, "difference, published"], 2, True), f(c1.loc[k, "difference, computed"], 3, True), f(c1.loc[k, "p, published"]), f(c1.loc[k, "p, computed"])] for k in FAC],
                    "E2's first clause asks both Sharpe ratios within 0.05. It fails for RMW alone, its volatility-managed Sharpe ratio 0.006 outside the band.",
                    f"{published('Cederburg et al. (2020)')} {COWY_MONTHS}, {US}", ["cowy_table_1_computed"])
+# the Jobson-Korkie test of S1 minus S3, which the table prints without its p-value
+s13_sig = [NAMES[k] for k in FAC if c5.loc[k, "p S1-S3, computed"] < 0.05]
+s13_not = [NAMES[k] for k in FAC if c5.loc[k, "p S1-S3, computed"] >= 0.05]
+assert s13_sig == ["the market", "momentum", "CMA"]
 T_C5 = table_block("cowy5", "Cederburg et al.'s Table 5, Panel A, on their sample, published beside computed", "Annualised Sharpe ratios of the real-time combination S1, the real-time original S2 and their differences",
                    ["Factor", "S1, published", "S1, computed", "S2, published", "S2, computed", "S1 " + MINUS + " S2, published", "S1 " + MINUS + " S2, computed", "p-value, published", "p-value, computed", "S1 " + MINUS + " S3, published", "S1 " + MINUS + " S3, computed"],
                    [[LABEL[k], f(c5.loc[k, "S1, published"]), f(c5.loc[k, "S1, computed"], 3), f(c5.loc[k, "S2, published"]), f(c5.loc[k, "S2, computed"], 3),
                      f(c5.loc[k, "S1-S2, published"], 2, True), f(c5.loc[k, "S1-S2, computed"], 3, True), f(c5.loc[k, "p, published"]), f(c5.loc[k, "p, computed"]),
                      f(c5.loc[k, "S1-S3, published"], 2, True), f(c5.loc[k, "S1-S3, computed"], 3, True)] for k in FAC],
-                   "S3 is the ex post combination. E2's second clause fails for RMW alone, in S1, 0.020 outside the band, and its third and fourth hold: S1 " + MINUS + " S2 has the published sign for six of six factors and momentum's is the one difference that is statistically significant at the 5 per cent level on Jobson and Korkie's test.",
+                   "S3 is the ex post combination. E2's second clause fails for RMW alone, in S1, 0.020 outside the band, and its third and fourth hold: S1 " + MINUS + " S2 has the published sign for six of six factors and momentum's is the one difference that is statistically significant at the 5 per cent level on Jobson and Korkie's test. "
+                   f"On the same test S1 {MINUS} S3 is statistically significant at the 5 per cent level for {and_list(s13_sig)} and not for {and_list(s13_not)}, and the source table holds its p-values.",
                    f"{published('Cederburg et al. (2020)')} {RT_MONTHS}, {US}", ["cowy_table_5_computed"])
 T_RMW = table_block("rmw", "RMW's revision: the miss of E2 and two diagnostics outside the verdicts", "RMW, August 1963 to December 2016, 641 months",
                     ["Series", "Mean, % a year", "Standard deviation, % a year"],
@@ -339,6 +352,7 @@ T_BSC = table_block("bsc", "Barroso and Santa-Clara's Table 3 and maximum drawdo
 
 # ---------------------------------------------------------------- the views
 mkt_rt, mkt_vm = rt.loc["Mkt-RF"], vm.loc["Mkt-RF"]
+assert mkt_vm["p_value"] >= 0.05
 mom = st.loc["Mom"]
 n_in = int(((st["excludes_zero"]) & (st["difference"] > 0)).sum())
 n_t = int((st["t_nw"] > 1.96).sum())
@@ -347,14 +361,6 @@ assert int(((st["t_nw"] > 1.96) & (st["alpha_p_value_holm"] < 0.05)).sum()) == n
 mkt_hi20 = co.loc["Mkt-RF", "alpha net of 20 bp"] + 1.96 * co.loc["Mkt-RF", "se net of 20 bp (Newey-West)"]
 assert co.loc["Mkt-RF", "t net of 10 bp"] > 1.96 > co.loc["Mkt-RF", "t net of 20 bp"] and int(st["excludes_zero"].sum()) == 1
 # the key figures in the order of the study's three parts: replication, in the sample, costs, after the sample
-NAMES = {"Mkt-RF": "the market", "SMB": "SMB", "HML": "HML", "Mom": "momentum", "RMW": "RMW", "CMA": "CMA"}
-
-
-def and_list(items):
-    items = list(items)
-    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
-
-
 sig_alpha = [NAMES[k] for k in st.index if st.loc[k, "t_nw"] > 1.96]
 assert len(sig_alpha) == n_t and list(st.index[(st["excludes_zero"]) & (st["difference"] > 0)]) == ["Mom"]
 e2_misses = int(e["e2"]["comparisons"]) - int(e["e2"]["comparisons holding"])
@@ -378,7 +384,7 @@ KPIS = "".join(f'<div class="ch-kpi"><div class="ch-kpi__label">{a}</div><div cl
 rmw_c = cause.loc["RMW"]
 KEYPOINTS = [
     f"After the sample, May 2015 to August 2026, no factor's real-time combination has a Sharpe ratio above the real-time original's by a margin that is statistically significant at the 5 per cent level on Ledoit and Wolf's test. E5 is met: the median difference is {f(e['e5']['median difference'], 3, True)}, annualised, and the median half-width {f(e['e5']['median half-width'], 3)}. "
-    f"None of the twelve differences after the sample, two for each factor, is statistically significant at that level, and for the six volatility-managed factors the intervals are too wide to rule out the differences found on Moreira and Muir's sample. The market's volatility-managed Sharpe ratio is {f(sh.loc['Mkt-RF', 'volatility-managed'])} against the original's {f(sh.loc['Mkt-RF', 'original'])}, a difference of {f(mkt_vm['difference'])} with an interval of {f(mkt_vm['lower'])} to {f(mkt_vm['upper'])} ({ref('after')}).",
+    f"None of the twelve differences after the sample, two for each factor, is statistically significant at that level, and for the six volatility-managed factors the intervals are too wide to rule out the differences found on Moreira and Muir's sample. For the market no difference between the volatility-managed and the original Sharpe ratio is detected at the 5 per cent level: {f(mkt_vm['difference'])}, with an interval of {f(mkt_vm['lower'])} to {f(mkt_vm['upper'])} and a p-value of {f(mkt_vm['p_value'])} ({ref('after')}).",
     f"The alpha and the Sharpe ratio answer different questions: the alpha measures what the volatility-managed factor adds to a holding of the original, and the Sharpe ratio difference measures the volatility-managed factor held in the original's place. "
     f"On Moreira and Muir's sample, momentum's volatility-managed Sharpe ratio is {f(mom['difference'], 2)} above the original's, annualised ({f(mom['lower'])} to {f(mom['upper'])}), which is statistically significant at the 5 per cent level on Ledoit and Wolf's test when the factor is tested on its own (p {f(mom['p_value'], 3)}) and not after Holm's correction for the six tests<sup><a href=\"#note-6\">6</a></sup> (p {f(mom['p_value_holm'])}). "
     f"The alphas of the market, momentum and RMW are statistically significant at the 5 per cent level on their Newey-West t-statistics and stay so after the same correction ({ref('mm')}). "

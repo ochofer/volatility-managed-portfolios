@@ -38,7 +38,7 @@ Every sample boundary, construction setting and expectation is in `src/sq/consta
 | 03 `moreira_muir` | Moreira and Muir's Table I on their sample (E1) |
 | 04 `cederburg_et_al` | Cederburg et al.'s Tables 1 and 5 on their sample, with RMW's revision (E2) |
 | 05 `barroso_santa_clara` | Scaled momentum on Barroso and Santa-Clara's sample and to August 2026 (E3) |
-| 06 `sharpe_test` | Ledoit and Wolf's test, its size on simulated pairs, the six factors on Moreira and Muir's sample, and the identity that links the two tests (E4) |
+| 06 `sharpe_test` | Ledoit and Wolf's test, its size on simulated pairs, the six factors on Moreira and Muir's sample, and the identity that links the alpha and the Sharpe ratio difference (E4) |
 | 07 `after_the_sample` | May 2015 to August 2026, both constructions carried forward (E5) |
 | 08 `costs` | Turnover, the alpha net of 10 and 20 basis points, the break-even cost and the size of the positions (E6) |
 
